@@ -747,6 +747,14 @@
 - **关键词**：输入参考噪声 / input-referred noise / 功率谱密度 / 白噪声 / 1/f 噪声 / 拐角频率 / Friis 级联 / 量化噪声 / 热噪声 / Intan RHD2000 / Neuropixels
 - **卡数**：14（11 张自制图）｜ **路径**：`output/2026-11-28-input-referred-noise/`
 
+### 2026-12-10 · Meta 十年脑机走了哪两条路
+- **主线**：借 Meta FAIR 发布 Universal Brain Model（2026-12-09）回看 Meta 2017 年以来的神经技术工作，按部门与目的分两条线：Reality Labs 消费输入线（2017 立项读脑打字 → 2019 资助 UCSF ECoG + 收购 CTRL-labs → 2021 停头戴光学、转手腕 sEMG → 2025 Neural Band 上市）；FAIR Brain & AI 基础研究线（编码与解码并行，解码从 MEG 语音、图像、Brain2Qwerty 专用模型走到 UBM）。UBM 本身只占一两句，方法留待下期。
+- **承重出处**：Kaifosh 2025 Nature 645:702（sEMG 腕带，跨人通用，手写 20.9 词/分、个人化 +16%）；Banville 2026 UBM 技术报告（113.1k h·38.1k 被试；MEG 打字字符准确率 0.71 vs B2Q v1 0.63，23 人，Fig 5b）；Brain2Qwerty 2026 Nat Neurosci；EEG 基础模型评测分歧（Jeon 2026 / Chen 2026 EEG-Arena / Lee 2025）
+- **自制图**：目录、两条线时间轴（meta-two-lines）、编码/解码示意（enc-dec）；封面为 Kaifosh Fig1b 腕带 + UBM Fig1 拼图
+- **流程经验**：新增 Step 8.5「浏览器自动填写发布页，停在发布前」（小红书图文 + 公众号贴图，开跑前提示用户登录两平台）；「十年」实为约 9.7 年（发布前已提示用户）
+- **关键词**：Meta / Reality Labs / CTRL-labs / Neural Band / sEMG / FAIR / Jean-Rémi King / Brain2Qwerty / UBM / 基础模型
+- **卡数**：15（3 张自制图）｜ **路径**：`output/2026-12-10-universal-brain-model/`
+
 # 专题（常青深度篇）
 
 按主题组织，与日期无关。目录名以 `series-` 开头。

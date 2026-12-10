@@ -1,7 +1,7 @@
 # DailyBCI Knowledge Base
 
-Last updated: 2026-10-20
-Total papers: 451
+Last updated: 2026-12-10
+Total papers: 453
 
 ## speech-decoding (20 papers)
 - [Guenther 2009](papers/speech-decoding/guenther-2009-wireless-bmi-speech.md) — 首个无线BMI实时语音合成，单电极元音合成，概念验证
@@ -385,7 +385,8 @@ BCI连续控制中"用户能否自主起停、系统能否识别非控制态"这
 - [Paradromics 2026](papers/clinical-regulatory/paradromics-2026-connect-one-first-implant.md) — Connect-One 早期可行性研究首例长期 Connexus 植入(报道称 FDA IDE、随访最长6年)，高密度皮层内全植入 BCI 进入 speech restoration 临床分支
 - [Przepiorka 2025](papers/clinical-regulatory/przepiorka-2025-dural-tenting-rct.md) — 490 例多中心 RCT：择期幕上开颅**省略预防性硬膜悬吊线非劣**（因血肿再手术 0.8% vs 0.4%）。沿用数十年的标准步骤被首次随机检验
 
-## ai-neural-modeling (26 papers)
+## ai-neural-modeling (27 papers)
+- [Banville 2026](papers/ai-neural-modeling/banville-2026-universal-brain-model.md) — Meta FAIR UBM：一个模型统一 EEG/MEG/iEEG/fMRI/fNIRS，113k h·38k 被试预训练；MEG 打字 0.71 vs B2Q 0.63（23 人）
 - [Shiu 2024](papers/ai-neural-modeling/shiu-2024-drosophila-whole-brain-lif-model.md) — 首个从**全脑连接组+递质预测**直接算出并在活体逐条检验的感觉—运动模型（果蝇，127,400 神经元 LIF，唯一自由参数 0.275 mV 靠拟合）；164 条预测 91% 一致，106 类型筛查 10/11 与 4/95；失败于去抑制类通路
 - [Eckstein 2024](papers/ai-neural-modeling/eckstein-2024-em-neurotransmitter-classification.md) — 3D 卷积网络从电镜突触图像块预测六类递质：单突触 87%、神经元 94%（FAFB）；给全脑连接组补上递质层。**预测的是递质不是正负号**，兴奋/抑制由受体决定
 - [Lappalainen 2024](papers/ai-neural-modeling/lappalainen-2024-connectome-constrained-visual-network.md) — 果蝇视叶运动通路 64 个细胞类型的连接组 + 任务优化反推 734 个参数（每类型时间常数/静息电位、每对类型单位突触强度），预测与 26 项研究实测相符；与 Shiu 2024 只有 1 个自由参数形成对照
@@ -533,7 +534,8 @@ BCI 性能变异性：认知状态/注意/信号状态。横跨非侵入(心理-
 - [Beraldo 2022](papers/shared-autonomy-bci/beraldo-2022-shared-intelligence-teleoperation-bmi.md) — EEG-BMI"共享智能"遥操作远程呈现机器人,机器人自主处理低层执行,IEEE THMS
 - [Saussus 2026](papers/shared-autonomy-bci/saussus-2026-confidence-modulated-navigation.md) — 首次机制性刻画共享控制"何时失灵":置信度调制AI副驾驶把执行失败率37%→4%,但目标中途突变(Respawn)时反而80%→67%,离线回放+先验重置证明失灵是算法性的而非解码问题(2只恒河猴,bioRxiv)
 
-## emg-motor-unit (6 papers)
+## emg-motor-unit (7 papers)
+- [Kaifosh 2025](papers/emg-motor-unit/kaifosh-2025-generic-neuromotor-interface.md) — Meta Reality Labs 通用 sEMG 腕带，跨人免校准；手写 20.9 词/分，个人化再 +16%；Neural Band 前身
 外周肌电 / 运动单位解码→神经驱动。非脑接口，但与 BCI 主线在"神经接口/假肢控制"端相接。主线：共同驱动概念→盲源分解技术→神经驱动框架→人机接口应用。
 - [De Luca & Erim 1994](papers/emg-motor-unit/deluca-1994-common-drive.md) — 提出"共同驱动/共同突触输入"概念，运动神经元协同放电的理论原点，整条线的理论基石
 - [Holobar & Zazula 2007](papers/emg-motor-unit/holobar-2007-convolution-kernel-compensation.md) — 卷积核补偿(CKC)盲源分解，让 HD-sEMG 无创读出单运动单位放电序列的核心引擎
