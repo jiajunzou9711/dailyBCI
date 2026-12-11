@@ -1,7 +1,7 @@
 # DailyBCI Knowledge Base
 
-Last updated: 2026-12-10
-Total papers: 453
+Last updated: 2026-12-11
+Total papers: 461
 
 ## speech-decoding (20 papers)
 - [Guenther 2009](papers/speech-decoding/guenther-2009-wireless-bmi-speech.md) — 首个无线BMI实时语音合成，单电极元音合成，概念验证
@@ -45,7 +45,10 @@ Total papers: 453
 - 邻线交叉引用(条目在 ai-neural-modeling)：[[tang-2023-semantic-language-reconstruction]](首次非侵入 fMRI 语义重建连续语言，Pereira 2018 直系后继)、[[ismail-2026-naturalistic-word-meaning]](人类单神经元词义编码，21 患者/871h 被动自然语音，10 类语义解码 20.9% vs 随机 10%)
 - [Quian Quiroga 2005](papers/semantic-decoding/quian-quiroga-2005-concept-cells.md) — 人类内侧颞叶概念细胞：特定概念只激活极少数高度选择性神经元，且跨呈现形式不变。**稀疏编码使「撒一批电极」的冗余逻辑失效**，靶向精度要求由此回归
 
-## motor-bci (21 papers)
+## motor-bci (24 papers)
+- [Ye 2025](papers/motor-bci/ye-2025-ndt3-generalist-intracortical-decoder.md) — NDT3：2000 h 皮层内动作电位预训练，8 任务受益；scaling 解决不了传感器差异，跨被试上限低
+- [Pun 2024](papers/motor-bci/pun-2024-braingate-mindful-instability.md) — BrainGate 两名参与者固定解码器 142/28 天，KL 散度无标签监测不稳定，与光标性能 r=0.93/0.72
+- [Wilson 2025](papers/motor-bci/wilson-2025-hmm-unsupervised-recalibration.md) — HMM 推断目标做无监督重校准，一名用户闭环一个月、五年离线数据，优于分布对齐
 - [Georgopoulos 1986](papers/motor-bci/georgopoulos-1986-population-vector.md) — Population vector理论，证明运动方向可从神经群体活动数学读出
 - [Chapin 1999](papers/motor-bci/chapin-1999-real-time-robot-control.md) — 首个实时BMI，大鼠用神经信号控制机械臂，开启闭环控制时代
 - [Wessberg 2000](papers/motor-bci/wessberg-2000-real-time-trajectory-prediction.md) — 首次灵长类3D手运动轨迹实时解码+远程机器人控制
@@ -385,7 +388,12 @@ BCI连续控制中"用户能否自主起停、系统能否识别非控制态"这
 - [Paradromics 2026](papers/clinical-regulatory/paradromics-2026-connect-one-first-implant.md) — Connect-One 早期可行性研究首例长期 Connexus 植入(报道称 FDA IDE、随访最长6年)，高密度皮层内全植入 BCI 进入 speech restoration 临床分支
 - [Przepiorka 2025](papers/clinical-regulatory/przepiorka-2025-dural-tenting-rct.md) — 490 例多中心 RCT：择期幕上开颅**省略预防性硬膜悬吊线非劣**（因血肿再手术 0.8% vs 0.4%）。沿用数十年的标准步骤被首次随机检验
 
-## ai-neural-modeling (27 papers)
+## ai-neural-modeling (32 papers)
+- [Monaco 2026](papers/ai-neural-modeling/monaco-2026-neuroai-next-steps-dual-perspectives.md) — J Neurosci 双方观点：Brunton（Process）vs Mineault（Convergence），预测神经活动能否走到理解；定基调文献
+- [Serre 2025](papers/ai-neural-modeling/serre-2025-prediction-to-understanding.md) — Brown 观点文章：基础模型预测准≠理解，核心挑战是从预测到解释
+- [Kuruppu 2026](papers/ai-neural-modeling/kuruppu-2026-eeg-fm-critical-review.md) — J Neural Eng 综述：10 个 EEG 基础模型，评测异质，规模与性能无明确趋势
+- [Gu 2026](papers/ai-neural-modeling/gu-2026-generalizable-neural-decoding.md) — npj 综述（复旦）：泛化而非峰值性能决定 BCI 临床可扩展性
+- [Andre 2026](papers/ai-neural-modeling/andre-2026-brainwidebench.md) — BrainWideBench（IBL 139 鼠）：预训练有用但增益取决于目标与任务匹配
 - [Banville 2026](papers/ai-neural-modeling/banville-2026-universal-brain-model.md) — Meta FAIR UBM：一个模型统一 EEG/MEG/iEEG/fMRI/fNIRS，113k h·38k 被试预训练；MEG 打字 0.71 vs B2Q 0.63（23 人）
 - [Shiu 2024](papers/ai-neural-modeling/shiu-2024-drosophila-whole-brain-lif-model.md) — 首个从**全脑连接组+递质预测**直接算出并在活体逐条检验的感觉—运动模型（果蝇，127,400 神经元 LIF，唯一自由参数 0.275 mV 靠拟合）；164 条预测 91% 一致，106 类型筛查 10/11 与 4/95；失败于去抑制类通路
 - [Eckstein 2024](papers/ai-neural-modeling/eckstein-2024-em-neurotransmitter-classification.md) — 3D 卷积网络从电镜突触图像块预测六类递质：单突触 87%、神经元 94%（FAFB）；给全脑连接组补上递质层。**预测的是递质不是正负号**，兴奋/抑制由受体决定

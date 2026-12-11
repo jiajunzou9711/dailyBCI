@@ -755,6 +755,14 @@
 - **关键词**：Meta / Reality Labs / CTRL-labs / Neural Band / sEMG / FAIR / Jean-Rémi King / Brain2Qwerty / UBM / 基础模型
 - **卡数**：15（3 张自制图）｜ **路径**：`output/2026-12-10-universal-brain-model/`
 
+### 2026-12-11 · 神经数据大模型分成两条线
+- **主线**：按信息流方向把大规模神经数据模型分成两条线——线 1 解码（神经活动 → 意图/状态，按用途分控制 / 判读）、线 2 正向模型（刺激 → 神经活动，按目的分认识 / 干预·远期）；自监督预训练是共用手段；线 1 长期愿景的核心词是「持续」。范围只到线 1 愿景，愿景翻成技术语言的六维度仍在讨论（见 12-10 draft）。
+- **承重出处**：Zhou 2025 arXiv 2503.00580（定义与 Fig. 2）；Monaco/Brunton/Mineault 2026 J Neurosci（偏盲康复例）；Mesa 2026 The Transmitter（Brunton 反对意见）；Banville 2026 UBM（遮 75%）；iBCI-CC Vision；Gu 2026 npj Biomed Innov 3:62；Kaifosh 2025 Nature；Pun 2024 Commun Biol 7:1363（Fig. 1c，T11 固定解码器 142 天，r=0.91）
+- **自制图**：目录、两条线树状图、控制/判读、正向模型认识/干预、遮挡式预训练、三处愿景对照；封面为 Zhou Fig. 2
+- **流程经验**：用户要求「图文并茂、文字太多要 polish」——每张正文卡配一图、正文压到 1–2 段；权威论文原图可直接截取（CC BY 注明）
+- **关键词**：脑基础模型 / brain foundation model / 解码 / 正向模型 / 数字孪生 / 自监督预训练 / iBCI-CC / 持续 / BrainGate / MINDFUL
+- **卡数**：10（6 张自制图 + 2 张论文原图）｜ **路径**：`output/2026-12-11-neural-data-models-two-lines/`
+
 # 专题（常青深度篇）
 
 按主题组织，与日期无关。目录名以 `series-` 开头。

@@ -224,3 +224,57 @@ UBM 改为先在大规模数据上预训练一个模型，再微调到各任务�
 - 推荐发布标题：Meta脑机接口十年：从读脑打字到肌电手环
 - 标签：#脑机接口 #Meta #人工智能 #神经科学 #脑电 #肌电手环 #DailyBCI
 - 待用户确认：标题「十年」为约数（2017-04 至 2026-12 约 9.7 年）。
+
+---
+
+## UBM 深挖（2026-12-11 起）· 文献池
+
+领域综述与定基调文献已入知识库（ai-neural-modeling / motor-bci），原文文本在 `fulltext/`：
+- 定基调：Monaco/Brunton/Mineault 2026 J Neurosci；Serre & Pavlick 2025；The Transmitter 2026-11-11 报道
+- 综述：Kuruppu 2026（EEG FM）；Gu 2026（泛化解码）；Zhou 2025；Yang 2026 v3；Thölke 2026（MEG 路线图）；Ghamizi 2026（脑影像 FM，NeuroImage）；Mineault 2024（NeuroAI for AI safety）
+- 节点实证：NDT3（Ye 2025）；BrainWideBench（Andre 2026）；Jeon 2026 / Chen 2026 / Lee 2025（EEG FM 评测）
+- 未读原文：Wang 2025 Nature（小鼠视皮层基础模型）
+- 已读原文（2026-12-11 补）：NIH BRAIN 2.0 工作组报告（2019），`fulltext/nih-2019-brain-2-0-report.txt`
+
+### 领域地图 · 大规模神经数据模型的两条线（已确认，2026-12-11）
+
+**领域口径**：Zhou 2025 综述把脑基础模型（brain foundation model）的任务定义为解码或模拟脑活动（decode or simulate brain activity）；COSYNE 2025 相关研讨会列出的方向是编码、解码、细胞类型分类、活动预测。下面两条线按这个口径划分。
+
+**第一层分类轴：信息流的方向。**
+
+| 线 | 方向 | 第二层分类轴 | 分支 |
+|---|---|---|---|
+| **线 1 · 解码** | 神经活动 → 意图或状态 | 解码结果拿来做什么 | **控制**：驱动外部设备（脑机接口、手势与打字输入）<br>**判读**：给出状态或诊断（癫痫检测、睡眠分期、注意力监测） |
+| **线 2 · 正向模型（forward model）** | 刺激 → 神经活动 | 用它认识大脑，还是改变大脑 | **认识**：检验假设、发现机制<br>**干预**：算出能产生目标效果的刺激，用于治疗设计（远期） |
+
+**两条线共用的手段**：神经信号的自监督预训练（self-supervised pretraining）。用神经活动预测被遮住的神经活动（masked prediction），属于预训练手段，最终服务线 1；UBM 属于这一类。
+
+**边界项**：
+- **数字孪生（digital twin）**：指一种做法，两条线都会用到，因此不单列。
+- **医疗 / 消费**：属于应用场景，不作分类轴。
+- **线 2 · 干预分支的依据**：Mineault（J Neurosci 2026，p.5–6）提出，可微分的正向模型可以用梯度下降反推出有治疗效果的刺激；BRAIN 2.0 优先领域 4 的远景是「调节全脑活动，产生预期且可预测的结果」（p.5）。反对意见来自 Brunton 与 Krakauer：现有模型不含受体与离子通道这一层。
+- **两条线的分布**：线 1 是 EEG 与脑机接口圈的主流；线 2 主要是学术神经科学在投入（The Transmitter 2026-11-11 报道 Stanford、Enigma 等项目）。
+
+### 线 1 · 长期愿景（已确认，2026-12-11）
+
+**一句话**：在目标人群中，解码出的功能长期稳定、足够丰富，同时校准与维护的负担可以承受。（这句是我根据下表三处来源归纳的。）
+
+| 场景 | 来源 | 原文要点 |
+|---|---|---|
+| 医疗（植入） | **iBCI-CC**：植入式脑机接口协作社区，由麻省总医院系统（Mass General Brigham）召集，FDA 器械中心参与 | 让患有神经系统疾病的人借助植入式脑机接口改善生活，「让每位用户过上更充实、更独立的生活」 |
+| 医疗（植入） | **Gu 2026**（npj 综述，p.1） | 临床可扩展的条件有三条：在目标人群和目标场景中功能持续有效；风险和成本可以接受；训练、重新校准、维护的负担可以承受 |
+| 消费（非侵入） | **Kaifosh 2025**（Meta 的 Nature 论文，摘要与引言第一段） | 解码要满足三条：单位时间解码出的信息多；用户用自然动作就能输入，不需要手持中间设备；任何人戴上就能用，不必为个人重新训练模型（跨人泛化，out-of-the-box generalization across people） |
+
+**旁注**：
+- Kaifosh 原文写的是计算机输入要「富于表达、直观、通用」（expressive, intuitive and universal），三个词原文没有逐个定义。上表是按引言第一段的「便携性、通量、可及性」三项权衡改写成解码要求的，对应关系是我的理解。
+- Kaifosh 记录的是手腕表面肌电（surface electromyography, sEMG），不是脑信号；它是企业论文。消费场景目前还没有找到第三方权威机构的长期表述。
+- BRAIN 2.0（2019，p.5）在人类神经科学部分提出植入器件被证明有效之后的长期管理（long-term management）问题，与 Gu 2026 的维护负担一条同向。
+- 「判读」分支（癫痫检测、睡眠分期等）的长期目标尚未专门检索权威表述。
+
+### 线 1 · 愿景翻成技术语言（讨论中，2026-12-11；用户定六维度全保留）
+
+- 愿景核心词：「有用的功能，持续地保持」（Gu 2026 摘要 sustained functional benefit；p.1 whether useful function can be sustained under specified conditions）。准确率是功能有用的前提，不算愿景（我的推导）。
+- 技术语言：泛化（generalization），Gu 2026 p.1 分六维：跨时段 / 跨被试 / 跨任务 / 跨设备 / 跨中心 / 跨模态；一维的证据不能推到其他维。迁移（transfer，解码器固定）与适配（adaptation，用目标数据再调）要分开。
+- 权威团队印证：跨时段 ← BrainGate 两篇（Pun 2024 Commun Biol；Wilson 2026 Nat BME「major barriers to clinically translating BCIs」）；跨被试 ← NDT3 p.7。其余四维暂无权威团队印证，保留待查。
+- Gu 2026 团队：复旦大学生物医学工程学院，通讯陈杰；BCI 领域影响力待核。原文：`fulltext/pun-2024-braingate-mindful-instability.txt`、`fulltext/wilson-2025-hmm-unsupervised-recalibration.txt`。
+- 本节已转为图卡稿：`output/2026-12-11-neural-data-models-two-lines/draft.md`
