@@ -15,6 +15,12 @@ if want("01-cover"):
                    concept_image=os.path.join(OUT, "figs", "cover.png"), concept_height=560,
                    title_size=104)
 
+# 公众号贴图专用封面：内容全部落在正中 16:9 区域（2026-12-27 加）
+if want("01-cover-wechat"):
+    gen.wechat_cover_card("如何评价", "神经电极的性能？", os.path.join(OUT, "01-cover-wechat.png"),
+                          concept_image=os.path.join(OUT, "figs", "cover.png"),
+                          preview_path=os.path.join(OUT, "figs", "cover-wechat-preview.png"))
+
 
 def section(start):
     """从 draft.md 取一节正文（到下一个 ## 为止，去掉 > 笔记行）。"""

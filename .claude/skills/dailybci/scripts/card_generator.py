@@ -262,6 +262,47 @@ class CardGenerator:
             )
         return self._render(self._page(body), output_path)
 
+    def wechat_cover_card(self, title_line1, title_line2, output_path, concept_image=None,
+                          title_size=108, preview_path=None):
+        """公众号贴图专用封面（2026-12-27 加）：画幅仍是 3:4，标题与配图全部放在正中 16:9 区域。
+
+        公众号列表只显示首图正中的 16:9（1080×607），其余上下部分被裁掉；右下角还会叠图片张数。
+        配图靠左，避开张数角标。渲染后自动检查安全区外是否有内容，超出即报错。
+        preview_path：另存一张按 16:9 裁好的预览，用来核对列表里的显示效果。
+        """
+        from PIL import Image, ImageChops
+        band = round(W * 9 / 16)
+        top = (H - band) // 2
+        pad = 36
+        img = ""
+        if concept_image:
+            img = (f"<div style='flex:1;min-height:0;margin-top:26px'>"
+                   f"<img src='{_file_url(os.path.abspath(concept_image))}' style='height:100%;max-width:100%;"
+                   "object-fit:contain;object-position:left center;display:block'/></div>")
+        body = (
+            f"<div style='position:absolute;left:{MARGIN}px;right:{MARGIN - 40}px;top:{top + pad}px;"
+            f"height:{band - 2 * pad}px;display:flex;flex-direction:column;justify-content:center'>"
+            f"<div style='flex:none;white-space:nowrap;font-size:{title_size}px;font-weight:800;"
+            f"line-height:1.22;letter-spacing:1px'>{self._fmt(title_line1)}<br>{self._fmt(title_line2)}</div>"
+            f"{img}</div>"
+        )
+        self._render(self._page(body), output_path)
+
+        im = Image.open(output_path).convert("RGB")
+        k = im.width / W
+        safe = 20                                   # 内容离裁切线至少 20px
+        zones = {"上方": (0, 120, W, top + safe),   # 120 以上是品牌字
+                 "下方": (0, top + band - safe, W, H - 120),   # 最下方是日期与署名
+                 "右侧": (W - 40, top, W, top + band)}
+        for name, box in zones.items():
+            z = im.crop(tuple(round(v * k) for v in box))
+            diff = ImageChops.difference(z, Image.new("RGB", z.size, BG_COLOR)).convert("L")
+            if diff.point(lambda v: 255 if v > 12 else 0).getbbox():
+                raise ValueError(f"公众号封面{name}超出 16:9 安全区：缩短标题或减小 title_size")
+        if preview_path:
+            im.crop(tuple(round(v * k) for v in (0, top, W, top + band))).save(preview_path)
+        return output_path
+
     def figure_card(self, figure_path_or_image, caption_label, annotation_paragraphs,
                     output_path, figure_height=560, title=None, title_num=None,
                     annot_size=None, annot_lh=None):
